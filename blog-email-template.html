@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Actualización del Blog - Nicolás Gonzalez</title>
+    <!--[if mso]>
+    <style type="text/css">
+        body, table, td { font-family: Arial, Helvetica, sans-serif !important; }
+    </style>
+    <![endif]-->
+    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/css">
+        /* Client-specific Styles */
+        body { width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; margin: 0; padding: 0; background-color: #ffffff; }
+        img { outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; border: none; }
+        table { border-collapse: collapse !important; }
+        
+        /* Custom Styles */
+        .preview-container {
+            position: relative;
+            max-height: 350px;
+            overflow: hidden;
+        }
+
+        .fade-overlay {
+            position: absolute;
+            top: 230px; /* Posición fija desde arriba para que no se pierda */
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: -webkit-linear-gradient(top, rgba(232, 245, 233, 0), #e8f5e9 100%);
+            background: linear-gradient(to bottom, rgba(232, 245, 233, 0), #e8f5e9 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .cta-button:hover {
+            background-color: #00ffff !important;
+        }
+
+        @media screen and (max-width: 600px) {
+            .container { width: 100% !important; padding: 10px !important; }
+            .content-box { padding: 20px !important; }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #ffffff; font-family: 'Plus Jakarta Sans', Arial, sans-serif;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #ffffff;">
+        <tr>
+            <td align="center" style="padding: 40px 0 20px 0;">
+                <table border="0" cellpadding="0" cellspacing="0" width="600" class="container" style="max-width: 600px;">
+                    <!-- Saludo Inicial -->
+                    <tr>
+                        <td align="left" style="padding-bottom: 30px; font-family: 'Baskervville', Georgia, serif; font-style: italic; font-size: 20px; color: #000000;">
+                            Que nota que estés aquí.
+                        </td>
+                    </tr>
+
+                    <!-- Imagen del Blog (Opcional) -->
+                    <tr style="display: {{ $('RSS Feed Trigger').item.json.enclosure ? 'table-row' : 'none' }}; mso-hide: all;">
+                        <td align="center" style="padding-bottom: 30px;">
+                            <img src="{{ $('RSS Feed Trigger').item.json.enclosure.url }}" alt="Blog Image" width="300" style="display: block; border-radius: 4px; max-width: 100%;" />
+                        </td>
+                    </tr>
+
+                    <!-- Caja de Contenido (Preview que se desvanece) -->
+                    <tr>
+                        <td style="background-color: #e8f5e9; padding: 40px; border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.1);" class="content-box">
+                            <div class="preview-container">
+                                <p style="margin: 0 0 15px 0; font-size: 16px; color: #333333;">Hola {{ $json.fields.FirstName }},</p>
+                                
+                                <h1 style="margin: 0 0 20px 0; font-family: 'Baskervville', Georgia, serif; font-size: 28px; color: #000000; line-height: 1.3;">
+                                {{ $('RSS Feed Trigger').item.json.title }}
+                                </h1>
+
+                                <p style="margin: 0 0 20px 0; font-size: 14px; color: #666666;">
+                                    {{ new Date($('RSS Feed Trigger').item.json.pubDate).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}
+                                </p>
+
+                                <!-- Capa de desvanecimiento (Fade) -->
+                                <div class="fade-overlay"></div>
+
+                                <div style="font-size: 17px; line-height: 1.7; color: #333333;">
+                                    {{ $('RSS Feed Trigger').item.json.content }}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Botón de Acción -->
+                    <tr>
+                        <td align="center" style="padding: 40px 0;">
+                            <table border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td align="center" bgcolor="#00ff88" style="border-radius: 8px;">
+                                        <a href="{{ $('RSS Feed Trigger').item.json.link }}" class="cta-button" style="padding: 15px 40px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 18px; font-weight: bold; color: #000000; text-decoration: none; display: inline-block;">
+                                            Mira mi blog
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Separador -->
+                    <tr>
+                        <td style="border-top: 1px solid #eeeeee; padding-top: 20px;"></td>
+                    </tr>
+
+                    <!-- Redes Sociales y Footer -->
+                    <tr>
+                        <td align="center" style="padding: 20px 0;">
+                            <table border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style="padding: 0 10px;">
+                                        <a href="https://www.linkedin.com/in/nicolasgonzalezbarrera/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30" alt="LinkedIn"></a>
+                                    </td>
+                                    <td style="padding: 0 10px;">
+                                        <a href="https://wa.me/573202162356" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="30" alt="WhatsApp"></a>
+                                    </td>
+                                    <td style="padding: 0 10px;">
+                                        <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111624.png" width="30" alt="Spotify"></a>
+                                    </td>
+                                    <td style="padding: 0 10px;">
+                                        <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30" alt="Instagram"></a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Información Legal / Desuscripción -->
+                    <tr>
+                        <td align="center" style="padding: 20px 0; font-size: 12px; color: #666666; line-height: 1.5;">
+                            Recibiste este correo porque estás suscrito a mi lista. 
+                            Puedes <a href="#" style="color: #666666; text-decoration: underline;">darte de baja</a> en cualquier momento.
+                            <br><br>
+                            Colombia<br>
+                            Bogotá<br>
+                            111041<br>
+                            Colombia
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
